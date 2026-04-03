@@ -1,0 +1,23 @@
+{
+  "name": "collab-doc-store",
+  "version": "1.0.0",
+  "description": "Production-ready collaborative wiki backend with MongoDB",
+  "main": "src/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "migrate:author": "node scripts/migrate_author_schema.js",
+    "validate": "node scripts/validate.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "fast-xml-parser": "^4.5.1",
+    "mongodb": "^6.13.0",
+    "morgan": "^1.10.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}
