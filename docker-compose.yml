@@ -1,0 +1,39 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: collab-doc-store-mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_DATABASE: ${DATABASE_NAME}
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: collab-doc-store-api
+    restart: unless-stopped
+    environment:
+      PORT: ${PORT}
+      MONGO_URI: ${MONGO_URI}
+      DATABASE_NAME: ${DATABASE_NAME}
+      SEED_COUNT: ${SEED_COUNT}
+      WIKIPEDIA_STUB_URL: ${WIKIPEDIA_STUB_URL}
+      NODE_ENV: production
+    ports:
+      - "${PORT}:${PORT}"
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+volumes:
+  mongo_data:
